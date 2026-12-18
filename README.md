@@ -86,18 +86,6 @@ VidyaSetu/
 
 ---
 
-## 7. How to Run Locally
+## 7. Live Demo
 
-Because VidyaSetu AI uses pure HTML5, CSS3, and ES6+ with zero build steps or external dependencies:
-
-1. **Direct Browser Open:** Open `index.html` directly in Chrome, Edge, Firefox, or any mobile browser.
-2. **Or Serve via Local HTTP Server:**
-   ```bash
-   # Using Python
-   python -m http.server 8080
-
-   # Or using Node.js
-   npx serve .
-   ```
-   Then visit `http://localhost:8080`.
-3. *(Optional for Live Gemini API)* Click the **Settings (gear)** button in the top-right bar and paste your own Gemini API key into runtime `localStorage`. Leave blank to experience the built-in **Offline Socratic Engine**.
+vidyasetu-dihom.vercel.app
