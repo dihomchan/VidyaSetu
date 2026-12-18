@@ -88,4 +88,4 @@ VidyaSetu/
 
 ## 7. Live Demo
 
-vidyasetu-dihom.vercel.app
+<https://vidyasetu-dihom.vercel.app>
