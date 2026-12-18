@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="VidyaSetu AI — Accessible, offline-ready multi-disciplinary AI mentor for rural and underserved students in India (HACKFINITY'26)." />
+  <meta name="theme-color" content="#C2410C" />
+  <title>VidyaSetu AI — Accessible Learning Bridge | HACKFINITY'26</title>
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to learning workspace</a>
+
+  <!-- =====================================================================
+       TOP UTILITY BAR (Brand, Profile Switcher, Language, Offline & Data-Saver)
+       ===================================================================== -->
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="7" fill="#C2410C" />
+            <path d="M5 21C8.5 14.5 13 12.5 16 12.5C19 12.5 23.5 14.5 27 21" stroke="#FBF8F1" stroke-width="2.2" stroke-linecap="round" />
+            <path d="M6 21.5H26" stroke="#FBF8F1" stroke-width="2" stroke-linecap="round" />
+            <path d="M11 15.5V21M16 12.8V21M21 15.5V21" stroke="#FDE68A" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="16" cy="8.2" r="2.2" fill="#FDE68A" />
+          </svg>
+        </span>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <strong class="brand-name">VidyaSetu AI</strong>
+            <span class="event-pill">HACKFINITY'26</span>
+          </div>
+          <span class="brand-tagline" data-i18n="tagline">AI Learning Bridge for Rural &amp; Underserved India</span>
+        </div>
+      </div>
+
+      <div class="utility-controls">
+        <!-- Shared-Device Student Profile Switcher -->
+        <button type="button" id="btn-profile-open" class="util-btn profile-btn" aria-haspopup="dialog" aria-controls="profile-modal">
+          <span class="avatar-dot" id="header-avatar">AA</span>
+          <span class="profile-btn-meta">
+            <span id="header-profile-name">Aarav</span>
+            <small id="header-profile-stage">Classes 6–12</small>
+          </span>
+          <svg class="icon-sm" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <!-- Regional Language Selector -->
+        <label class="lang-wrap" for="lang-select">
+          <span class="sr-only">Select Language</span>
+          <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <select id="lang-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी (Hindi)</option>
+            <option value="ta">தமிழ் (Tamil)</option>
+            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+            <option value="ml">മലയാളം (Malayalam)</option>
+            <option value="bn">বাংলা (Bengali)</option>
+          </select>
+        </label>
+
+        <!-- Offline Mode Simulator Toggle -->
+        <button type="button" id="btn-offline-toggle" class="util-btn toggle-btn" aria-pressed="false" title="Simulate offline network conditions">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="offline-toggle-text" data-i18n="onlineLabel">Online</span>
+        </button>
+
+        <!-- Data-Saver Low-Bandwidth Toggle -->
+        <button type="button" id="btn-datasaver-toggle" class="util-btn toggle-btn" aria-pressed="false" title="Toggle ultra-lightweight Data-Saver mode">
+          <svg class="icon-sm" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span data-i18n="dataSaverLabel">Data-Saver</span>
+          <span class="saved-kb-pill" id="saved-kb-pill">0 KB</span>
+        </button>
+
+        <!-- AI & Judge Settings Button -->
+        <button type="button" id="btn-settings-open" class="util-btn icon-only-btn" aria-haspopup="dialog" aria-controls="settings-modal" title="AI Engine & API Key Settings" aria-label="AI Engine & API Key Settings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Offline Simulator Alert Strip -->
+  <div id="offline-banner" class="offline-banner" role="status" hidden>
+    <div class="container offline-banner-inner">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="1" y1="1" x2="23" y2="23"></line>
+        <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+        <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+        <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+        <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+        <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+        <line x1="12" y1="20" x2="12.01" y2="20"></line>
+      </svg>
+      <span data-i18n="offlineBannerText">Offline Simulator Active — Reading cached packs from device storage. Offline Socratic Mentor remains available.</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       EDUCATION STAGE SELECTOR & MAIN NAVIGATION
+       ===================================================================== -->
+  <nav class="stage-nav-band" aria-label="Academic Stage and Sections">
+    <div class="container stage-nav-inner">
+      <div class="stage-selector" role="group" aria-label="Indian Education Stage">
+        <button type="button" class="stage-btn" data-stage="primary">
+          <span class="stage-btn-title">Primary (1–5)</span>
+          <span class="stage-btn-sub">NEP Preparatory</span>
+        </button>
+        <button type="button" class="stage-btn active" data-stage="secondary">
+          <span class="stage-btn-title">Secondary (6–12)</span>
+          <span class="stage-btn-sub">NCERT / Boards</span>
+        </button>
+        <button type="button" class="stage-btn" data-stage="university">
+          <span class="stage-btn-title">University / Diploma</span>
+          <span class="stage-btn-sub">UGC / AICTE</span>
+        </button>
+      </div>
+
+      <div class="workspace-tabs" role="tablist" aria-label="Platform Views">
+        <button type="button" role="tab" class="tab-btn active" id="tab-curriculum" aria-selected="true" aria-controls="panel-curriculum" data-tab="curriculum">
+          <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+          <span data-i18n="tabCurriculum">Curriculum &amp; Offline Packs</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-mentor" aria-selected="false" aria-controls="panel-mentor" data-tab="mentor">
+          <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span data-i18n="tabMentor">AI Socratic Mentor</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-lab" aria-selected="false" aria-controls="panel-lab" data-tab="lab">
+          <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+          </svg>
+          <span data-i18n="tabLab">Zero-Cost Project Lab</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" id="tab-explorer" aria-selected="false" aria-controls="panel-explorer" data-tab="explorer">
+          <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+          </svg>
+          <span data-i18n="tabExplorer">Curiosity &amp; Careers</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn judge-tab-btn" id="tab-judge" aria-selected="false" aria-controls="panel-judge" data-tab="judge">
+          <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span data-i18n="tabJudge">Judge Impact View</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       CONTEXT HERO BANNER (Adapts cleanly to Stage, Language & Profile)
+       ===================================================================== -->
+  <section class="context-hero" aria-label="Current Learning Context">
+    <div class="container context-hero-grid">
+      <div class="hero-copy">
+        <h1 class="hero-title" id="hero-title" data-i18n="heroHeadline">
+          Quality mentorship across every stage, even on 2G or offline.
+        </h1>
+        <p class="hero-sub" id="hero-stage-summary" data-i18n="heroSub">
+          Aligned with NEP 2020, NCERT, and UGC/AICTE across Arts, Commerce, Science, Engineering, and Sports.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btn-hero-mentor">
+            <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span data-i18n="askMentorBtn">Ask AI Mentor</span>
+          </button>
+          <button type="button" class="btn btn-secondary" id="btn-hero-curiosity">
+            <span data-i18n="curiosityHeading">Discover Your Hidden Talent</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Compact Student & Offline Telemetry Strip -->
+      <aside class="hero-telemetry" aria-label="Student Progress Summary">
+        <div class="telemetry-head">
+          <span class="stage-framework-tag" id="hero-framework-tag">NCERT / CBSE / State Boards</span>
+          <span class="payload-tag" id="hero-payload-tag">2G-Ready · ~79 KB gzip</span>
+        </div>
+        <dl class="telemetry-metrics">
+          <div class="metric-cell">
+            <dt>Offline Cached</dt>
+            <dd id="stat-cached-count">2 packs</dd>
+          </div>
+          <div class="metric-cell">
+            <dt>Lessons Done</dt>
+            <dd id="stat-completed-count">1 / 45</dd>
+          </div>
+          <div class="metric-cell">
+            <dt>Skill Badges</dt>
+            <dd id="stat-badges-count">1</dd>
+          </div>
+          <div class="metric-cell">
+            <dt>Quiz Accuracy</dt>
+            <dd id="stat-quiz-accuracy">75%</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MAIN WORKSPACE PANELS
+       ===================================================================== -->
+  <main id="main-workspace" class="container workspace">
+
+    <!-- PANEL 1: CURRICULUM & OFFLINE PACKS -->
+    <section id="panel-curriculum" class="tab-panel active" role="tabpanel" aria-labelledby="tab-curriculum">
+      <div class="section-header-row">
+        <div>
+          <h2 class="section-title" data-i18n="streamsHeading">Select a Learning Stream</h2>
+          <p class="section-desc" id="stage-focus-line">
+            Conceptual clarity, board exam readiness, stream discovery, vocational foundations, and school sports strategy.
+          </p>
+        </div>
+        <button type="button" class="btn btn-outline" id="btn-cache-stream">
+          <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span data-i18n="downloadStreamPack">Cache Full Stream Pack</span>
+        </button>
+      </div>
+
+      <!-- 5 First-Class Stream Selector Pills -->
+      <div class="stream-tabs" id="stream-selector" role="tablist" aria-label="Core Streams"></div>
+
+      <!-- Active Stream Metadata Strip -->
+      <div class="stream-summary-bar" id="stream-summary-bar"></div>
+
+      <!-- Modules Grid (Rendered dynamically from data.js) -->
+      <div class="modules-grid" id="modules-grid"></div>
+
+      <!-- Interactive Lesson Reader & Micro-Quiz Drawer -->
+      <article id="lesson-reader" class="lesson-reader" aria-live="polite" hidden></article>
+    </section>
+
+    <!-- PANEL 2: INTERACTIVE MULTI-DISCIPLINARY AI SOCRATIC MENTOR -->
+    <section id="panel-mentor" class="tab-panel" role="tabpanel" aria-labelledby="tab-mentor" hidden>
+      <div class="mentor-layout">
+        <aside class="mentor-sidebar">
+          <div class="mentor-persona-card">
+            <div class="mentor-persona-head">
+              <h2>AI Socratic Mentor</h2>
+              <span class="engine-badge" id="mentor-engine-badge">Offline Socratic Engine</span>
+            </div>
+            <p class="mentor-tone-note" id="mentor-tone-note"></p>
+
+            <div class="mentor-context-controls">
+              <label class="field-label" for="mentor-stream-select">Active Stream Context</label>
+              <select id="mentor-stream-select" class="select-input">
+                <option value="arts">Arts &amp; Humanities</option>
+                <option value="commerce">Commerce &amp; Enterprise</option>
+                <option value="science">Science</option>
+                <option value="engineering">Engineering &amp; Tech</option>
+                <option value="sports">Sports &amp; Physical Ed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="prompt-chips-box">
+            <h3 class="sub-heading">Smart Prompt Chips</h3>
+            <div class="chips-stack" id="smart-prompt-chips">
+              <button type="button" class="chip-btn" data-chip="example" data-i18n="chipExample">
+                Explain using a village/daily-life example
+              </button>
+              <button type="button" class="chip-btn" data-chip="quiz" data-i18n="chipQuiz">
+                Quiz me on this topic
+              </button>
+              <button type="button" class="chip-btn" data-chip="project" data-i18n="chipProject">
+                Suggest a zero-cost practical project
+              </button>
+              <button type="button" class="chip-btn" data-chip="career" data-i18n="chipCareer">
+                Show career paths in India
+              </button>
+            </div>
+          </div>
+
+          <div class="topic-shortcuts-box">
+            <h3 class="sub-heading">Current Stage Topics</h3>
+            <div class="topic-pills" id="mentor-topic-pills"></div>
+          </div>
+        </aside>
+
+        <div class="mentor-chat-card">
+          <div class="chat-header">
+            <div>
+              <strong id="chat-context-label">Secondary (6–12) · Science · English</strong>
+              <span class="chat-hint">Patient Indian Socratic tutor — guides you step by step</span>
+            </div>
+            <button type="button" class="btn btn-sm btn-outline" id="btn-clear-chat">New Topic</button>
+          </div>
+
+          <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+          <form id="chat-form" class="chat-input-bar">
+            <label for="chat-input" class="sr-only">Ask AI Mentor</label>
+            <input
+              type="text"
+              id="chat-input"
+              class="chat-input"
+              autocomplete="off"
+              data-i18n-placeholder="mentorPlaceholder"
+              placeholder="Ask any question about your lesson, exam, or daily life..."
+            />
+            <button type="submit" class="btn btn-primary" data-i18n="sendBtn">Send</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 3: ZERO-COST PRACTICAL PROJECT GENERATOR ("RESOURCE-AWARE LAB") -->
+    <section id="panel-lab" class="tab-panel" role="tabpanel" aria-labelledby="tab-lab" hidden>
+      <div class="lab-layout">
+        <div class="lab-main">
+          <div class="lab-controls-card">
+            <h2 class="section-title" data-i18n="resourcesHeading">What resources do you have right now?</h2>
+            <p class="section-desc">
+              Check what is actually around you at home or school. VidyaSetu generates practical ₹0 projects tailored to your academic stage.
+            </p>
+
+            <div class="resource-checklist" id="resource-checklist"></div>
+
+            <div class="lab-filter-row">
+              <div class="lab-stream-filter">
+                <label class="field-label" for="lab-stream-select">Stream Filter</label>
+                <select id="lab-stream-select" class="select-input">
+                  <option value="all">All 5 Streams</option>
+                  <option value="arts">Arts &amp; Humanities</option>
+                  <option value="commerce">Commerce &amp; Enterprise</option>
+                  <option value="science">Science</option>
+                  <option value="engineering">Engineering &amp; Tech</option>
+                  <option value="sports">Sports &amp; Physical Ed</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="btn-generate-project">
+                <svg class="icon-sm" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                <span data-i18n="generateProjectBtn">Find Matching Projects</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="featured-project-box" class="featured-project-box" hidden></div>
+          <div id="projects-grid" class="projects-grid"></div>
+        </div>
+
+        <!-- Student Skill Portfolio Sidebar -->
+        <aside class="portfolio-card" aria-label="Student Skill Portfolio">
+          <h2 class="section-title" data-i18n="portfolioHeading">Student Skill Portfolio</h2>
+          <div id="portfolio-summary" class="portfolio-summary"></div>
+          <h3 class="sub-heading">Earned Skill Badges</h3>
+          <div id="portfolio-badges" class="badges-grid"></div>
+          <h3 class="sub-heading">Completed Practical Projects</h3>
+          <ul id="portfolio-projects-list" class="portfolio-list"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- PANEL 4: CURIOSITY EXPLORER & INDIAN CAREER ROADMAP -->
+    <section id="panel-explorer" class="tab-panel" role="tabpanel" aria-labelledby="tab-explorer" hidden>
+      <div class="explorer-grid">
+        <!-- 4-Question Hidden Talent Assessment -->
+        <section class="curiosity-card" aria-labelledby="curiosity-heading">
+          <div class="curiosity-head">
+            <h2 id="curiosity-heading" class="section-title" data-i18n="curiosityHeading">Discover Your Hidden Talent</h2>
+            <span class="step-pill" id="curiosity-step-pill">Question 1 of 4</span>
+          </div>
+          <p class="section-desc">
+            Answer 4 quick everyday-life questions to uncover your cross-disciplinary blend across India's 5 streams.
+          </p>
+          <div id="curiosity-body"></div>
+        </section>
+
+        <!-- Visual Indian Career & Scholarship Pathways -->
+        <section class="career-card" aria-labelledby="career-heading">
+          <h2 id="career-heading" class="section-title" data-i18n="careerHeading">Indian Career &amp; Scholarship Roadmap</h2>
+          <p class="section-desc">
+            Verified pathways from village school foundations through entrance exams, government scholarships (NSP, AICTE, Khelo India), and rural/remote careers.
+          </p>
+          <div class="career-stream-pills" id="career-stream-pills"></div>
+          <div id="career-roadmap-timeline" class="career-timeline"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- PANEL 5: HACKATHON JUDGE DEMO DASHBOARD / IMPACT VIEW -->
+    <section id="panel-judge" class="tab-panel" role="tabpanel" aria-labelledby="tab-judge" hidden>
+      <div class="judge-header-card">
+        <div>
+          <h2 class="section-title">Platform Impact &amp; Low-Resource Architecture</h2>
+          <p class="section-desc">
+            Built for HACKFINITY'26 (Kristu Jayanti Deemed to be University) — proving how zero-framework web engineering + dual-mode AI unlocks equitable mentorship on entry-level rural devices.
+          </p>
+        </div>
+        <div class="judge-presets">
+          <span class="sub-heading">1-Click Judge Scenarios:</span>
+          <div class="preset-btns">
+            <button type="button" class="btn btn-sm btn-secondary" data-demo="meera-offline">
+              Meera · Class 4 · Hindi · Offline Mode
+            </button>
+            <button type="button" class="btn btn-sm btn-secondary" data-demo="aarav-datasaver">
+              Aarav · Class 9 · Tamil · Data-Saver
+            </button>
+            <button type="button" class="btn btn-sm btn-secondary" data-demo="karthik-ug">
+              Karthik · UG Diploma · Kannada · Project Lab
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impact Telemetry Row -->
+      <div class="impact-metrics-row" id="impact-metrics-row"></div>
+
+      <!-- System Architecture Diagram + NEP Matrix -->
+      <div class="judge-two-col">
+        <section class="arch-card">
+          <h3>Low-Bandwidth &amp; Dual-Mode AI Architecture</h3>
+          <div class="arch-flow" aria-label="System Architecture Flow">
+            <div class="arch-node">
+              <strong>1. Zero-Framework Shell</strong>
+              <span>Pure HTML5 / CSS3 / ES6+ (~79 KB gzipped, 0 external libs)</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">↓</div>
+            <div class="arch-node">
+              <strong>2. Shared-Device LocalStorage Vault</strong>
+              <span>Multi-sibling profiles, PIN lock, cached offline lesson packs</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">↓</div>
+            <div class="arch-node">
+              <strong>3. Adaptive Pedagogical Engine</strong>
+              <span>Stage (NEP/NCERT/UGC) × Stream (5) × Language (6)</span>
+            </div>
+            <div class="arch-arrow" aria-hidden="true">↓</div>
+            <div class="arch-split">
+              <div class="arch-node sub-node">
+                <strong>Offline Socratic Engine</strong>
+                <span>Topic heuristics, daily analogies, interactive quizzes (0 KB net)</span>
+              </div>
+              <div class="arch-node sub-node">
+                <strong>Gemini Live API</strong>
+                <span>Optional runtime BYO-key via settings modal</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="matrix-card">
+          <h3>NEP 2020 &amp; Indian Education Alignment Matrix</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Framework</th>
+                  <th>Pedagogy &amp; Mentor Tone</th>
+                  <th>Modules</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Primary (1–5)</strong></td>
+                  <td>NEP Foundational &amp; Preparatory</td>
+                  <td>Play-way, kitchen experiments, folk stories, zero-gear motor skills</td>
+                  <td class="num-col">15</td>
+                </tr>
+                <tr>
+                  <td><strong>Secondary (6–12)</strong></td>
+                  <td>NCERT / CBSE / State Boards</td>
+                  <td>Concept mastery, board readiness, SHG/UPI finance, Kabaddi/athletics</td>
+                  <td class="num-col">15</td>
+                </tr>
+                <tr>
+                  <td><strong>University (UG+)</strong></td>
+                  <td>UGC / AICTE / NSDC</td>
+                  <td>Agri-IoT, unit economics, oral history research, NSNIS sports science</td>
+                  <td class="num-col">15</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- Shared-Device Household Progress Analytics -->
+      <section class="household-table-card">
+        <h3>Shared-Device Family &amp; Classroom Progress Ledger</h3>
+        <div class="table-scroll">
+          <table class="data-table" id="household-analytics-table">
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Academic Stage</th>
+                <th>Language</th>
+                <th>Cached Packs</th>
+                <th>Lessons Done</th>
+                <th>Zero-Cost Projects</th>
+                <th>Quiz Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="household-analytics-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>VidyaSetu AI</strong> — AI for Everyone: Intelligence &amp; Education · Built for <strong>HACKFINITY'26</strong> (Kristu Jayanti Deemed to be University)</span>
+      <span id="footer-footprint">Total Wire Footprint: ~79 KB gzipped (299 KB raw) · Zero External Frameworks</span>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: SHARED-DEVICE STUDENT PROFILE SWITCHER
+       ===================================================================== -->
+  <div id="profile-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="profile-modal-title">Shared-Device Student Profiles</h2>
+        <button type="button" class="modal-close" data-close-modal="profile-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-sub">
+        Siblings sharing one family phone keep separate lessons, offline packs, badges, and language settings locally on device.
+      </p>
+
+      <div id="profile-list" class="profile-list"></div>
+
+      <!-- PIN Verification Box (shown only when switching to PIN-locked profile) -->
+      <form id="pin-verify-form" class="pin-verify-box" hidden>
+        <p id="pin-verify-prompt">Enter 4-digit PIN for student:</p>
+        <div class="pin-input-row">
+          <input type="password" id="pin-verify-input" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="4-digit PIN" class="text-input" required />
+          <button type="submit" class="btn btn-primary">Unlock</button>
+          <button type="button" class="btn btn-outline" id="btn-pin-cancel">Cancel</button>
+        </div>
+        <p id="pin-verify-error" class="form-error" hidden>Incorrect PIN. Please try again.</p>
+      </form>
+
+      <hr class="modal-divider" />
+
+      <form id="add-profile-form" class="add-profile-form">
+        <h3>Add New Sibling / Student Profile</h3>
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="new-profile-name">Student Name</label>
+            <input type="text" id="new-profile-name" class="text-input" placeholder="e.g., Priya" maxlength="24" required />
+          </div>
+          <div>
+            <label class="field-label" for="new-profile-stage">Education Stage</label>
+            <select id="new-profile-stage" class="select-input">
+              <option value="primary">Primary (Classes 1–5)</option>
+              <option value="secondary" selected>Secondary (Classes 6–12)</option>
+              <option value="university">University / Diploma</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="new-profile-lang">Preferred Language</label>
+            <select id="new-profile-lang" class="select-input">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="ta">தமிழ்</option>
+              <option value="kn">ಕನ್ನಡ</option>
+              <option value="ml">മലയാളം</option>
+              <option value="bn">বাংলা</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="new-profile-pin">Optional 4-Digit PIN</label>
+            <input type="text" id="new-profile-pin" class="text-input" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" placeholder="Leave empty for quick switch" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Create Profile</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: AI ENGINE & RUNTIME GEMINI API KEY SETTINGS
+       ===================================================================== -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title" hidden>
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 id="settings-modal-title">AI Mentor &amp; Runtime Settings</h2>
+        <button type="button" class="modal-close" data-close-modal="settings-modal" aria-label="Close modal">&times;</button>
+      </div>
+      <p class="modal-sub">
+        VidyaSetu AI ships with a full <strong>Offline Socratic Engine</strong> so every feature works during live judging without internet. Judges or educators can optionally supply a Gemini API key at runtime (stored only in your browser's <code>localStorage</code>).
+      </p>
+
+      <form id="api-settings-form" class="settings-form">
+        <div>
+          <label class="field-label" for="gemini-key-input">Optional Gemini API Key (Runtime Only)</label>
+          <input type="password" id="gemini-key-input" class="text-input" placeholder="AIza... (stored only in localStorage)" autocomplete="off" />
+        </div>
+        <div>
+          <label class="field-label" for="gemini-model-select">Gemini Model</label>
+          <select id="gemini-model-select" class="select-input">
+            <option value="gemini-2.5-flash">gemini-2.5-flash (Fast &amp; Low-Cost)</option>
+            <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+          </select>
+        </div>
+        <div class="settings-status-line" id="api-status-line">
+          Current Mode: Offline Socratic Engine Active
+        </div>
+        <div class="settings-btn-row">
+          <button type="submit" class="btn btn-primary">Save Settings</button>
+          <button type="button" class="btn btn-outline" id="btn-clear-api-key">Clear Key</button>
+          <button type="button" class="btn btn-outline" id="btn-reset-demo">Reset Demo Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

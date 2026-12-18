@@ -1,0 +1,14 @@
+# OS temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE directories
+.vscode/
+.idea/
+*.swp
+
+# Environment & local secrets
+.env
+.env.local
+*.key
